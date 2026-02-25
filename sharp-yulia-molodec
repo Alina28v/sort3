@@ -1,0 +1,10 @@
+const sharp = require('sharp');
+const [,, img, out] = process.argv;
+
+if (!img) return console.log("Юля, де файл? Спробуй: node sharp-yulia-molodec.js photo.jpg out.jpg");
+
+sharp(img)
+  .rotate(90)
+  .toFile(out || 'done.jpg')
+  .then(() => console.log('Юля — молодець! Фото готове.'))
+  .catch(e => console.error('Ой:', e.message));
